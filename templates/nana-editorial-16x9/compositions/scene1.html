@@ -1,0 +1,200 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "CNDisplay";
+      src: local("PingFang SC Semibold"), local("PingFang SC"), local("Hiragino Sans GB");
+      font-weight: 400 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", "CNDisplay", sans-serif;
+    }
+    .s1-stage {
+      position: absolute;
+      left: 56px;
+      top: 120px;
+      width: 1284px;
+      height: 770px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 36px;
+    }
+    .s1-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 22px;
+      font-weight: 800;
+      color: #111318;
+    }
+    .s1-tag {
+      padding: 6px 16px;
+      border-radius: 8px;
+      background: #111318;
+      color: #ddfb39;
+      font-family: "JetBrains Mono", "Inter", sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .s1-headline {
+      font-size: 74px;
+      font-weight: 900;
+      line-height: 1.18;
+      color: #111318;
+      letter-spacing: -0.02em;
+    }
+    .s1-hl {
+      display: inline-block;
+      padding: 2px 18px 6px;
+      border-radius: 14px;
+      background: #ddfb39;
+      color: #111318;
+    }
+    .s1-cards {
+      display: flex;
+      align-items: stretch;
+      gap: 28px;
+      margin-top: 8px;
+    }
+    .s1-card {
+      flex: 1;
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 18px 44px -14px rgba(17, 19, 24, 0.10);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .s1-card-dark {
+      background: #0f1117;
+      border-color: #1e2433;
+      color: #ffffff;
+    }
+    .s1-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s1-badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 800;
+      background: #f1f5f9;
+      color: #111318;
+    }
+    .s1-badge-lime {
+      background: #ddfb39;
+      color: #111318;
+    }
+    .s1-badge-pink {
+      background: #ff3b6b;
+      color: #ffffff;
+    }
+    .s1-card-title {
+      font-size: 36px;
+      font-weight: 900;
+    }
+    .s1-card-desc {
+      font-size: 21px;
+      line-height: 1.5;
+      color: #64748b;
+    }
+    .s1-card-dark .s1-card-desc {
+      color: #94a3b8;
+    }
+    .s1-meta-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .s1-chip {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      font-family: "JetBrains Mono", "Inter", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #334155;
+    }
+    .s1-card-dark .s1-chip {
+      background: #1b2030;
+      border-color: #2c354c;
+      color: #ddfb39;
+    }
+  </style>
+  <div id="root" data-composition-id="scene1" data-width="1920" data-height="1080">
+    <div id="s1-wrap" class="clip" data-start="0" data-duration="4.5">
+      <div class="s1-stage">
+        <div id="s1-kicker" class="s1-kicker">
+          <span class="s1-tag">TEST 00</span>
+          <span>谷歌反重力 + HyperFrames 实测</span>
+        </div>
+
+        <div id="s1-headline" class="s1-headline">
+          口播原片 <span class="s1-hl">全自动测试</span>
+        </div>
+
+        <div class="s1-cards">
+          <div id="s1-card-1" class="s1-card">
+            <div class="s1-card-top">
+              <span class="s1-badge">INPUT · 原片素材</span>
+              <span class="s1-badge s1-badge-pink">实拍口播</span>
+            </div>
+            <div class="s1-card-title">口播视频输入</div>
+            <div class="s1-card-desc">喂入 9:16 真人口播原片，自动识别逐字时间轴与停顿。</div>
+            <div class="s1-meta-row">
+              <span class="s1-chip">koubo.mp4</span>
+              <span class="s1-chip">60 FPS</span>
+              <span class="s1-chip">26.8s</span>
+            </div>
+          </div>
+
+          <div id="s1-card-2" class="s1-card s1-card-dark">
+            <div class="s1-card-top">
+              <span class="s1-badge s1-badge-lime">✓ 测试样本锁定</span>
+              <span class="s1-badge">OUTPUT</span>
+            </div>
+            <div class="s1-card-title">对标级视觉包装</div>
+            <div class="s1-card-desc">复刻爆款 2D 卡片布局、毫秒卡点弹窗与明亮单行字幕。</div>
+            <div class="s1-meta-row">
+              <span class="s1-chip">1080P</span>
+              <span class="s1-chip">±16ms 卡点</span>
+              <span class="s1-chip">纯代码渲染</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Title entrance
+    tl.fromTo("#s1-kicker", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.08);
+    tl.fromTo("#s1-headline", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.42, ease: "power4.out" }, 0.16);
+    // Card 1 pops exactly on "口播视频" (0.78s)
+    tl.fromTo(
+      "#s1-card-1",
+      { opacity: 0, y: 40, scale: 0.94 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "back.out(1.6)" },
+      0.78
+    );
+    // Card 2 pops exactly on "测试视频" (2.10s)
+    tl.fromTo(
+      "#s1-card-2",
+      { opacity: 0, y: 40, scale: 0.94 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "back.out(1.6)" },
+      2.10
+    );
+    // Clean exit before 4.5s
+    tl.to(".s1-stage", { opacity: 0, y: -18, duration: 0.28, ease: "power2.in" }, 4.18);
+
+    window.__timelines["scene1"] = tl;
+    tl.seek(0);
+  </script>
+</template>

@@ -1,0 +1,89 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "CNDisplay";
+      src: local("PingFang SC Semibold"), local("PingFang SC"), local("Hiragino Sans GB");
+      font-weight: 400 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", "CNDisplay", sans-serif;
+    }
+    /* Single-line bright yellow/lime subtitle band under the left graphic stage (never overlaps speaker face!) */
+    .cap-band {
+      position: absolute;
+      left: 56px;
+      width: 1284px;
+      bottom: 42px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+    .cap-group {
+      position: absolute;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .cap-pill {
+      display: inline-block;
+      padding: 12px 30px;
+      border-radius: 12px;
+      background: #e4ff3b;
+      color: #111318;
+      font-size: 34px;
+      font-weight: 900;
+      line-height: 1.2;
+      white-space: nowrap;
+      box-shadow: 0 10px 26px -6px rgba(17, 19, 24, 0.22);
+      border: 2px solid #111318;
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+    <div id="cap-clip" class="clip" data-start="0" data-duration="26.8">
+      <div class="cap-band" data-layout-allow-caption-zone>
+        <div id="cg-1" class="cap-group"><span class="cap-pill">拿这个口播视频作为测试视频</span></div>
+        <div id="cg-2" class="cap-group"><span class="cap-pill">从谷歌账号的创建</span></div>
+        <div id="cg-3" class="cap-group"><span class="cap-pill">到 Gemini 4 的会员充值</span></div>
+        <div id="cg-4" class="cap-group"><span class="cap-pill">全部由豆包生成</span></div>
+        <div id="cg-5" class="cap-group"><span class="cap-pill">现在我要用豆包配置好的 Gemini</span></div>
+        <div id="cg-6" class="cap-group"><span class="cap-pill">自动剪一个口播视频</span></div>
+        <div id="cg-7" class="cap-group"><span class="cap-pill">现在让它去自动剪辑！</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Exact timings aligned to macOS SpeechTranscriber word timestamps
+    const groups = [
+      { id: "#cg-1", start: 0.15, end: 3.30 },
+      { id: "#cg-2", start: 4.65, end: 6.80 },
+      { id: "#cg-3", start: 8.20, end: 12.70 },
+      { id: "#cg-4", start: 12.72, end: 15.10 },
+      { id: "#cg-5", start: 15.15, end: 21.25 },
+      { id: "#cg-6", start: 21.28, end: 23.15 },
+      { id: "#cg-7", start: 23.90, end: 26.78 },
+    ];
+
+    for (const g of groups) {
+      tl.set(g.id, { visibility: "visible" }, g.start);
+      tl.fromTo(
+        g.id,
+        { opacity: 0, y: 12, scale: 0.96 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.16, ease: "power3.out" },
+        g.start
+      );
+      tl.to(g.id, { opacity: 0, y: -6, duration: 0.12, ease: "power2.in" }, g.end - 0.12);
+      tl.set(g.id, { opacity: 0, visibility: "hidden" }, g.end);
+    }
+
+    window.__timelines["captions"] = tl;
+    tl.seek(0);
+  </script>
+</template>

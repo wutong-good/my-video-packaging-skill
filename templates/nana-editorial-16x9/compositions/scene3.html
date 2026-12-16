@@ -1,0 +1,217 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "CNDisplay";
+      src: local("PingFang SC Semibold"), local("PingFang SC"), local("Hiragino Sans GB");
+      font-weight: 400 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", "CNDisplay", sans-serif;
+    }
+    .s3-stage {
+      position: absolute;
+      left: 56px;
+      top: 120px;
+      width: 1284px;
+      height: 770px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 28px;
+    }
+    .s3-top-card {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 28px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 16px 36px -14px rgba(17, 19, 24, 0.10);
+    }
+    .s3-top-left {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .s3-vip-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: #111318;
+      color: #ddfb39;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 900;
+      font-family: "JetBrains Mono", "Inter", sans-serif;
+    }
+    .s3-vip-title {
+      font-size: 34px;
+      font-weight: 900;
+      color: #111318;
+    }
+    .s3-vip-sub {
+      font-size: 19px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+    .s3-vip-status {
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: #ddfb39;
+      color: #111318;
+      font-size: 20px;
+      font-weight: 900;
+    }
+    .s3-hero {
+      background: #0f1117;
+      border-radius: 28px;
+      padding: 40px 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      box-shadow: 0 24px 54px -16px rgba(17, 19, 24, 0.25);
+    }
+    .s3-ring-box {
+      width: 220px;
+      height: 220px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .s3-ring-text {
+      position: absolute;
+      text-align: center;
+    }
+    .s3-pct {
+      font-family: "Inter", sans-serif;
+      font-size: 56px;
+      font-weight: 900;
+      color: #ddfb39;
+      line-height: 1;
+    }
+    .s3-pct-sub {
+      font-size: 16px;
+      font-weight: 700;
+      color: #94a3b8;
+      margin-top: 6px;
+    }
+    .s3-hero-right {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .s3-hero-title {
+      font-size: 56px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+    .s3-hero-hl {
+      color: #ddfb39;
+    }
+    .s3-checks {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .s3-check-pill {
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: #1b2030;
+      border: 1.5px solid #2e3852;
+      color: #e2e8f0;
+      font-size: 19px;
+      font-weight: 700;
+    }
+  </style>
+  <div id="root" data-composition-id="scene3" data-width="1920" data-height="1080">
+    <div id="s3-wrap" class="clip" data-start="0" data-duration="4.8">
+      <div class="s3-stage">
+        <!-- Pops at local 0.12s (= global 11.52s "会员充值") -->
+        <div id="s3-top" class="s3-top-card">
+          <div class="s3-top-left">
+            <div class="s3-vip-icon">PRO</div>
+            <div>
+              <div class="s3-vip-title">Gemini 4 会员充值</div>
+              <div class="s3-vip-sub">订阅升级 · 算力与权限全部就绪</div>
+            </div>
+          </div>
+          <div class="s3-vip-status">✓ 已开通</div>
+        </div>
+
+        <!-- Pops at local 2.34s (= global 13.74s "全部由豆包生成") -->
+        <div id="s3-hero" class="s3-hero">
+          <div class="s3-ring-box">
+            <svg width="220" height="220" viewBox="0 0 220 220">
+              <circle cx="110" cy="110" r="92" stroke="#232a3d" stroke-width="18" fill="none" />
+              <circle
+                id="s3-ring"
+                cx="110"
+                cy="110"
+                r="92"
+                stroke="#ddfb39"
+                stroke-width="18"
+                stroke-linecap="round"
+                fill="none"
+                stroke-dasharray="578"
+                stroke-dashoffset="578"
+                transform="rotate(-90 110 110)"
+              />
+            </svg>
+            <div class="s3-ring-text">
+              <div class="s3-pct">100%</div>
+              <div class="s3-pct-sub">AI 辅助完成</div>
+            </div>
+          </div>
+
+          <div class="s3-hero-right">
+            <div class="s3-hero-title">全部由 <span class="s3-hero-hl">豆包生成</span></div>
+            <div class="s3-checks">
+              <span id="s3-c1" class="s3-check-pill">✓ 谷歌账号创建</span>
+              <span id="s3-c2" class="s3-check-pill">✓ Pro 会员充值</span>
+              <span id="s3-c3" class="s3-check-pill">✓ 环境配置就绪</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Local 0.0 = global 11.40s
+    // Global 11.52s -> local 0.12s ("会员充值")
+    tl.fromTo(
+      "#s3-top",
+      { opacity: 0, y: 32, scale: 0.95 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.40, ease: "back.out(1.6)" },
+      0.12
+    );
+    // Global 13.74s -> local 2.34s ("由豆包生成")
+    tl.fromTo(
+      "#s3-hero",
+      { opacity: 0, y: 38, scale: 0.94 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.44, ease: "back.out(1.6)" },
+      2.34
+    );
+    tl.fromTo("#s3-ring", { strokeDashoffset: 578 }, { strokeDashoffset: 0, duration: 0.85, ease: "power3.out" }, 2.48);
+    tl.fromTo("#s3-c1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 2.68);
+    tl.fromTo("#s3-c2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 2.82);
+    tl.fromTo("#s3-c3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 2.96);
+
+    // Clean exit before local 4.8s
+    tl.to(".s3-stage", { opacity: 0, y: -18, duration: 0.28, ease: "power2.in" }, 4.48);
+
+    window.__timelines["scene3"] = tl;
+    tl.seek(0);
+  </script>
+</template>

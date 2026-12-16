@@ -1,0 +1,261 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "CNDisplay";
+      src: local("PingFang SC Semibold"), local("PingFang SC"), local("Hiragino Sans GB");
+      font-weight: 400 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", "CNDisplay", sans-serif;
+    }
+    .s4-stage {
+      position: absolute;
+      left: 56px;
+      top: 120px;
+      width: 1284px;
+      height: 770px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+    }
+    .s4-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s4-title {
+      font-size: 46px;
+      font-weight: 900;
+      color: #111318;
+    }
+    .s4-pill {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: #111318;
+      color: #ddfb39;
+      font-family: "JetBrains Mono", "Inter", sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    /* macOS dark terminal window (nana's iconic code panel) */
+    .s4-term {
+      background: #0f1117;
+      border-radius: 22px;
+      border: 2px solid #22293b;
+      overflow: hidden;
+      box-shadow: 0 22px 48px -16px rgba(17, 19, 24, 0.24);
+    }
+    .s4-term-bar {
+      height: 46px;
+      padding: 0 20px;
+      background: #171b26;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #242b3d;
+    }
+    .s4-dots {
+      display: flex;
+      gap: 9px;
+    }
+    .s4-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+    }
+    .s4-term-name {
+      font-family: "JetBrains Mono", "Inter", sans-serif;
+      font-size: 15px;
+      color: #94a3b8;
+    }
+    .s4-term-body {
+      padding: 26px 30px;
+      font-family: "JetBrains Mono", "CNDisplay", monospace;
+      font-size: 22px;
+      line-height: 1.75;
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .s4-prompt {
+      color: #ddfb39;
+      font-weight: 800;
+    }
+    .s4-dim {
+      color: #64748b;
+    }
+    .s4-ok {
+      color: #4ade80;
+      font-weight: 700;
+    }
+    /* Timeline preview card below terminal */
+    .s4-tl-card {
+      background: #ffffff;
+      border: 2px solid #111318;
+      border-radius: 22px;
+      padding: 24px 30px;
+      box-shadow: 0 18px 40px -14px rgba(17, 19, 24, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .s4-tl-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s4-tl-label {
+      font-size: 24px;
+      font-weight: 900;
+      color: #111318;
+    }
+    .s4-tl-badge {
+      padding: 6px 16px;
+      border-radius: 8px;
+      background: #ddfb39;
+      color: #111318;
+      font-size: 17px;
+      font-weight: 900;
+    }
+    .s4-tracks {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .s4-track-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .s4-track-name {
+      width: 118px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #475569;
+    }
+    .s4-track-bar {
+      flex: 1;
+      height: 30px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      display: flex;
+      gap: 6px;
+      padding: 4px;
+    }
+    .s4-seg {
+      height: 100%;
+      border-radius: 5px;
+    }
+    .s4-playhead {
+      position: absolute;
+      left: 132px;
+      top: -4px;
+      bottom: -4px;
+      width: 4px;
+      border-radius: 2px;
+      background: #ff3b6b;
+    }
+  </style>
+  <div id="root" data-composition-id="scene4" data-width="1920" data-height="1080">
+    <div id="s4-wrap" class="clip" data-start="0" data-duration="7.4">
+      <div class="s4-stage">
+        <div id="s4-head" class="s4-head">
+          <div class="s4-title">Gemini 4 接管口播自动剪辑</div>
+          <div class="s4-pill">HYPERFRAMES ENGINE</div>
+        </div>
+
+        <div id="s4-term" class="s4-term">
+          <div class="s4-term-bar">
+            <div class="s4-dots">
+              <span class="s4-dot" style="background:#ff5f56;"></span>
+              <span class="s4-dot" style="background:#ffbd2e;"></span>
+              <span class="s4-dot" style="background:#27c93f;"></span>
+            </div>
+            <div class="s4-term-name">antigravity — auto-video-editor</div>
+          </div>
+          <div class="s4-term-body">
+            <div id="s4-l1">
+              <span class="s4-prompt">$</span> load-config --from <span style="color:#38bdf8;">doubao</span>
+              <span class="s4-ok">  ✓ 豆包配置已加载</span>
+            </div>
+            <div id="s4-l2">
+              <span class="s4-prompt">$</span> agent --model <span style="color:#ddfb39;">gemini-4-neon</span> --mode auto-cut
+              <span class="s4-dim"> # 引擎就绪</span>
+            </div>
+            <div id="s4-l3">
+              <span class="s4-prompt">▶</span> hyperframes render koubo.mp4 --fps 60 --1080p
+              <span class="s4-ok">  [RUNNING]</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pops at local 5.10s (= global 21.30s "自动剪一个口播视频") -->
+        <div id="s4-tl" class="s4-tl-card">
+          <div class="s4-tl-top">
+            <div class="s4-tl-label">多轨代码时间轴 · 实时编排</div>
+            <div class="s4-tl-badge">▸ 自动剪辑口播视频</div>
+          </div>
+          <div class="s4-tracks">
+            <div class="s4-track-row">
+              <div class="s4-track-name">V1 口播画面</div>
+              <div class="s4-track-bar">
+                <div class="s4-seg" style="width:100%; background:#111318;"></div>
+              </div>
+            </div>
+            <div class="s4-track-row">
+              <div class="s4-track-name">G1 动效分镜</div>
+              <div class="s4-track-bar">
+                <div class="s4-seg" style="width:18%; background:#2563eb;"></div>
+                <div class="s4-seg" style="width:26%; background:#7c3aed;"></div>
+                <div class="s4-seg" style="width:19%; background:#2563eb;"></div>
+                <div class="s4-seg" style="width:24%; background:#0ea5e9;"></div>
+                <div class="s4-seg" style="width:13%; background:#111318;"></div>
+              </div>
+            </div>
+            <div class="s4-track-row">
+              <div class="s4-track-name">T1 明亮字幕</div>
+              <div class="s4-track-bar">
+                <div class="s4-seg" style="width:16%; background:#ddfb39;"></div>
+                <div class="s4-seg" style="width:22%; background:#ddfb39;"></div>
+                <div class="s4-seg" style="width:24%; background:#ddfb39;"></div>
+                <div class="s4-seg" style="width:20%; background:#ddfb39;"></div>
+                <div class="s4-seg" style="width:16%; background:#ddfb39;"></div>
+              </div>
+            </div>
+            <div id="s4-playhead" class="s4-playhead"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Local 0.0 = global 16.20s
+    tl.fromTo("#s4-head", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.05);
+    tl.fromTo("#s4-term", { opacity: 0, y: 28, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "power3.out" }, 0.18);
+    // Global 17.64s -> local 1.44s ("豆包配置好")
+    tl.fromTo("#s4-l1", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.32, ease: "power3.out" }, 1.44);
+    // Global 20.22s -> local 4.02s ("Gemini")
+    tl.fromTo("#s4-l2", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.32, ease: "power3.out" }, 4.02);
+    // Global 21.30s -> local 5.10s ("自动剪一个口播视频")
+    tl.fromTo("#s4-l3", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.30, ease: "power3.out" }, 5.10);
+    tl.fromTo(
+      "#s4-tl",
+      { opacity: 0, y: 36, scale: 0.95 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "back.out(1.6)" },
+      5.10
+    );
+    tl.fromTo("#s4-playhead", { x: 0 }, { x: 860, duration: 2.0, ease: "none" }, 5.20);
+
+    // Exit before 7.4s
+    tl.to(".s4-stage", { opacity: 0, y: -18, duration: 0.28, ease: "power2.in" }, 7.08);
+
+    window.__timelines["scene4"] = tl;
+    tl.seek(0);
+  </script>
+</template>

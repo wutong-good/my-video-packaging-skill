@@ -1,0 +1,92 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "CNDisplay";
+      src: local("PingFang SC Semibold"), local("PingFang SC"), local("Hiragino Sans GB");
+      font-weight: 400 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", "CNDisplay", sans-serif;
+    }
+    .tb-wrap {
+      position: absolute;
+      left: 56px;
+      top: 32px;
+      width: 1284px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .tb-pills {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .tb-pill {
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 17px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid #dbe1ea;
+      color: #64748b;
+      letter-spacing: 0.01em;
+    }
+    .tb-rail {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .tb-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #111318 0%, #a3e635 70%, #ddfb39 100%);
+      transform-origin: left center;
+    }
+  </style>
+  <div id="root" data-composition-id="topbar" data-width="1920" data-height="1080">
+    <div id="tb-clip" class="clip" data-start="0" data-duration="26.8">
+      <div class="tb-wrap">
+        <div class="tb-pills">
+          <div id="tb-p1" class="tb-pill">01 · 测试开启</div>
+          <div id="tb-p2" class="tb-pill">02 · 账号与模型</div>
+          <div id="tb-p3" class="tb-pill">03 · 豆包全生成</div>
+          <div id="tb-p4" class="tb-pill">04 · Gemini 接管</div>
+          <div id="tb-p5" class="tb-pill">05 · 自动剪辑</div>
+        </div>
+        <div class="tb-rail">
+          <div id="tb-fill" class="tb-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Continuous progress bar
+    tl.fromTo("#tb-fill", { scaleX: 0 }, { scaleX: 1, duration: 26.7, ease: "none" }, 0);
+
+    const active = { backgroundColor: "#ddfb39", color: "#111318", borderColor: "#111318" };
+    const idle = { backgroundColor: "rgba(255,255,255,0.85)", color: "#64748b", borderColor: "#dbe1ea" };
+    const done = { backgroundColor: "#111318", color: "#ffffff", borderColor: "#111318" };
+
+    tl.set("#tb-p1", active, 0);
+    tl.to("#tb-p1", { ...done, duration: 0.25 }, 4.5);
+    tl.to("#tb-p2", { ...active, duration: 0.25 }, 4.5);
+
+    tl.to("#tb-p2", { ...done, duration: 0.25 }, 11.4);
+    tl.to("#tb-p3", { ...active, duration: 0.25 }, 11.4);
+
+    tl.to("#tb-p3", { ...done, duration: 0.25 }, 16.2);
+    tl.to("#tb-p4", { ...active, duration: 0.25 }, 16.2);
+
+    tl.to("#tb-p4", { ...done, duration: 0.25 }, 23.6);
+    tl.to("#tb-p5", { ...active, duration: 0.25 }, 23.6);
+
+    window.__timelines["topbar"] = tl;
+    tl.seek(0);
+  </script>
+</template>

@@ -1,0 +1,243 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "CNDisplay";
+      src: local("PingFang SC Semibold"), local("PingFang SC"), local("Hiragino Sans GB");
+      font-weight: 400 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", "CNDisplay", sans-serif;
+    }
+    .s2-stage {
+      position: absolute;
+      left: 56px;
+      top: 120px;
+      width: 1284px;
+      height: 770px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 32px;
+    }
+    .s2-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .s2-step {
+      padding: 8px 18px;
+      border-radius: 10px;
+      background: #ddfb39;
+      color: #111318;
+      font-family: "JetBrains Mono", "Inter", sans-serif;
+      font-size: 20px;
+      font-weight: 900;
+    }
+    .s2-title {
+      font-size: 50px;
+      font-weight: 900;
+      color: #111318;
+      letter-spacing: -0.02em;
+    }
+    .s2-flow {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .s2-node {
+      flex: 1;
+      background: #ffffff;
+      border: 2px solid #111318;
+      border-radius: 26px;
+      padding: 34px;
+      box-shadow: 0 20px 44px -16px rgba(17, 19, 24, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .s2-node-gemini {
+      background: #0f1117;
+      border: 2.5px solid #ddfb39;
+      color: #ffffff;
+    }
+    .s2-icon-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s2-g-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 900;
+      color: #2563eb;
+    }
+    .s2-gem-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #2563eb 0%, #8b5cf6 55%, #ddfb39 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+    .s2-pill-ok {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .s2-pill-neon {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #ddfb39;
+      color: #111318;
+      font-family: "JetBrains Mono", "Inter", sans-serif;
+      font-size: 16px;
+      font-weight: 900;
+    }
+    .s2-node-title {
+      font-size: 38px;
+      font-weight: 900;
+    }
+    .s2-node-sub {
+      font-size: 21px;
+      line-height: 1.45;
+      color: #64748b;
+    }
+    .s2-node-gemini .s2-node-sub {
+      color: #cbd5e1;
+    }
+    .s2-bar-wrap {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .s2-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+    .s2-bar-bg {
+      height: 12px;
+      border-radius: 999px;
+      background: #1e293b;
+      overflow: hidden;
+    }
+    .s2-bar-fill {
+      width: 96%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #ddfb39);
+      transform-origin: left center;
+    }
+    .s2-arrow {
+      width: 84px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .s2-arrow-tag {
+      font-family: "JetBrains Mono", "Inter", sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      color: #111318;
+      background: #ddfb39;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+  </style>
+  <div id="root" data-composition-id="scene2" data-width="1920" data-height="1080">
+    <div id="s2-wrap" class="clip" data-start="0" data-duration="6.9">
+      <div class="s2-stage">
+        <div id="s2-header" class="s2-header">
+          <span class="s2-step">STEP 01</span>
+          <div class="s2-title">前置准备：账号到模型一步到位</div>
+        </div>
+
+        <div class="s2-flow">
+          <!-- Node 1: pops at local 0.42s (= global 4.92s "谷歌账号") -->
+          <div id="s2-n1" class="s2-node">
+            <div class="s2-icon-row">
+              <div class="s2-g-logo">G</div>
+              <span class="s2-pill-ok">✓ 已完成创建</span>
+            </div>
+            <div class="s2-node-title">谷歌账号创建</div>
+            <div class="s2-node-sub">从零注册 Google 账号并打通登录验证，全程无需手动折腾。</div>
+          </div>
+
+          <div id="s2-arrow" class="s2-arrow">
+            <span class="s2-arrow-tag">NEXT</span>
+            <svg width="72" height="28" viewBox="0 0 72 28" fill="none">
+              <path d="M4 14H62M62 14L50 4M62 14L50 24" stroke="#111318" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <!-- Node 2: pops at local 4.26s (= global 8.76s "Gemini 4") -->
+          <div id="s2-n2" class="s2-node s2-node-gemini">
+            <div class="s2-icon-row">
+              <div class="s2-gem-logo">✦</div>
+              <span class="s2-pill-neon">GEMINI 4 NEON</span>
+            </div>
+            <div class="s2-node-title">Gemini 4 引擎</div>
+            <div class="s2-node-sub">原生多模态理解 + 动效代码生成，专为视频剪辑与包装打造。</div>
+            <div class="s2-bar-wrap">
+              <div class="s2-bar-label">
+                <span>动效代码理解力</span>
+                <span style="color:#ddfb39;">96%</span>
+              </div>
+              <div class="s2-bar-bg">
+                <div id="s2-bar-fill" class="s2-bar-fill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Local 0.0 = global 4.50s
+    tl.fromTo("#s2-header", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.05);
+    // Global 4.92s -> local 0.42s ("谷歌账号")
+    tl.fromTo(
+      "#s2-n1",
+      { opacity: 0, y: 36, scale: 0.94 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "back.out(1.6)" },
+      0.42
+    );
+    // Connector appears on pause before "到 Gemini 4"
+    tl.fromTo("#s2-arrow", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 3.55);
+    // Global 8.76s -> local 4.26s ("Gemini 4")
+    tl.fromTo(
+      "#s2-n2",
+      { opacity: 0, y: 36, scale: 0.92 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.46, ease: "back.out(1.7)" },
+      4.26
+    );
+    tl.fromTo("#s2-bar-fill", { scaleX: 0 }, { scaleX: 1, duration: 0.75, ease: "power3.out" }, 4.65);
+
+    // Clean exit before local 6.9s
+    tl.to(".s2-stage", { opacity: 0, y: -18, duration: 0.28, ease: "power2.in" }, 6.58);
+
+    window.__timelines["scene2"] = tl;
+    tl.seek(0);
+  </script>
+</template>
